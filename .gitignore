@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Runtime data, secrets and local environment
+muse2api/.env
+muse2api/data/
+runtime/
+*.log
+*.zip
+
+# Native build output
+native/target/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

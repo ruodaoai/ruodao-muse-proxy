@@ -1,0 +1,159 @@
+{
+  "id": "com.ruodao.muse-proxy",
+  "name": "Muse 反代",
+  "version": "1.14.0",
+  "apiVersion": ">=0.1.0 <0.2.0",
+  "description": "查看账号周用量、重置日期与视频统计，支持反代自动切换与四种群聊协作模式。把 muse.ai 网页端的对话、生图、生视频额度封装成本机 OpenAI 兼容 API；账号池、登录、任务与媒体全部留在本机，可随若道 Agent 启动。",
+  "requires": {
+    "capabilities": {
+      "required": {
+        "commands": "0.1.0",
+        "code.execute": "0.1.0"
+      }
+    },
+    "runtimes": [
+      "python"
+    ],
+    "hostApis": [
+      "saveCustomModel",
+      "removeCustomModel",
+      "listCustomModels"
+    ]
+  },
+  "setup": {
+    "auto": true,
+    "command": "com.ruodao.muse-proxy.setup",
+    "label": "运行依赖（Python / FastAPI）"
+  },
+  "permissions": [
+    "network",
+    "process"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "com.ruodao.muse-proxy.status",
+        "title": "服务状态",
+        "description": "读取依赖、Python、端口、API Key、账号数与运行日志。",
+        "action": {
+          "type": "process",
+          "command": "node",
+          "args": ["bin/muse.mjs", "status"],
+          "cwd": ".",
+          "timeoutMs": 30000
+        }
+      },
+      {
+        "id": "com.ruodao.muse-proxy.setup",
+        "title": "安装 / 修复运行依赖",
+        "description": "创建独立 Python 环境并安装 FastAPI、uvicorn、requests、websocket-client 等依赖（首次约 30-90 秒）。安装后自动执行，也可手动重跑。",
+        "action": {
+          "type": "process",
+          "command": "node",
+          "args": ["bin/muse.mjs", "install"],
+          "cwd": ".",
+          "timeoutMs": 1800000
+        }
+      },
+      {
+        "id": "com.ruodao.muse-proxy.start",
+        "title": "启动服务",
+        "description": "启动本地 OpenAI 兼容服务（默认 127.0.0.1:18610），并等待健康检查通过。",
+        "action": {
+          "type": "process",
+          "command": "node",
+          "args": ["bin/muse.mjs", "start"],
+          "cwd": ".",
+          "timeoutMs": 120000
+        }
+      },
+      {
+        "id": "com.ruodao.muse-proxy.stop",
+        "title": "停止服务",
+        "description": "停止本地服务，不影响账号、任务、媒体与依赖。",
+        "action": {
+          "type": "process",
+          "command": "node",
+          "args": ["bin/muse.mjs", "stop"],
+          "cwd": ".",
+          "timeoutMs": 60000
+        }
+      },
+      {
+        "id": "com.ruodao.muse-proxy.restart",
+        "title": "重启服务",
+        "description": "停止后重新启动，用于读取新的端口或 API Key 配置。",
+        "action": {
+          "type": "process",
+          "command": "node",
+          "args": ["bin/muse.mjs", "restart"],
+          "cwd": ".",
+          "timeoutMs": 150000
+        }
+      },
+      {
+        "id": "com.ruodao.muse-proxy.register",
+        "title": "生成接入 Agent 的供应商配置",
+        "description": "返回 muse-spark / muse-image / muse-video 三条模型与 Base URL、API Key，由工作台写入模型管理。",
+        "action": {
+          "type": "process",
+          "command": "node",
+          "args": ["bin/muse.mjs", "register"],
+          "cwd": ".",
+          "timeoutMs": 120000
+        }
+      },
+      {
+        "id": "com.ruodao.muse-proxy.doctor",
+        "title": "环境自检",
+        "description": "逐项检查 Python、依赖、Chrome、端口占用、服务健康与 API Key，不产生费用。",
+        "action": {
+          "type": "process",
+          "command": "node",
+          "args": ["bin/muse.mjs", "doctor"],
+          "cwd": ".",
+          "timeoutMs": 60000
+        }
+      },
+      {
+        "id": "com.ruodao.muse-proxy.log",
+        "title": "查看日志",
+        "description": "返回安装日志与服务运行日志的末尾内容，用于排障。",
+        "action": {
+          "type": "process",
+          "command": "node",
+          "args": ["bin/muse.mjs", "log"],
+          "cwd": ".",
+          "timeoutMs": 30000
+        }
+      },
+      {
+        "id": "com.ruodao.muse-proxy.uninstall",
+        "title": "卸载运行数据",
+        "description": "停止服务；stdin 传 { purge: true } 时删除运行数据（账号、任务、媒体、密钥与依赖）。",
+        "action": {
+          "type": "process",
+          "command": "node",
+          "args": ["bin/muse.mjs", "uninstall"],
+          "cwd": ".",
+          "timeoutMs": 120000
+        }
+      }
+    ],
+    "services": [
+      {
+        "id": "proxy",
+        "title": "Muse 反代常驻服务",
+        "description": "随若道 Agent 启动时拉起本地 muse2api；插件页关闭后服务继续运行，聊天里的 muse 模型保持可用。用户可在插件页关闭「随若道启动」。",
+        "autoStart": true,
+        "action": {
+          "type": "process",
+          "command": "node",
+          "args": ["bin/service.mjs"],
+          "cwd": "."
+        },
+        "hostMethods": []
+      }
+    ]
+  }
+}

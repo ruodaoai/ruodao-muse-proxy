@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muse 反代</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="boot" class="boot">正在连接若道宿主…</div>
+
+  <main id="app" class="page" hidden>
+    <header class="page-head">
+      <div class="head-copy">
+        <div class="brand">
+          <span class="brand-mark">M</span>
+          <div>
+            <h1>Muse 反代</h1>
+            <p>把 muse.ai 的对话 / 生图 / 生视频额度变成本机 OpenAI 兼容 API，并接入若道 Agent。</p>
+          </div>
+        </div>
+      </div>
+      <div class="head-actions">
+        <span id="status-pill" class="pill">读取中</span>
+        <button id="refresh" class="btn ghost" type="button">刷新</button>
+      </div>
+    </header>
+
+    <div id="notice" class="notice" hidden></div>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-head">
+          <h2>服务</h2>
+          <span id="server-state" class="tag">未启动</span>
+        </div>
+        <dl class="facts">
+          <div><dt>API Base</dt><dd><code id="base-url">—</code> <button class="copy" data-copy="base-url" type="button">复制</button></dd></div>
+          <div><dt>API Key</dt><dd><code id="api-key">—</code> <button class="copy" data-copy="api-key" type="button">复制</button></dd></div>
+          <div><dt>账号池</dt><dd id="accounts">—</dd></div>
+          <div><dt>生成浏览器</dt><dd id="browser">—</dd></div>
+          <div><dt>Python</dt><dd id="python">—</dd></div>
+          <div><dt>依赖</dt><dd id="deps">—</dd></div>
+        </dl>
+        <div class="actions">
+          <button id="install" class="btn primary" type="button">安装依赖</button>
+          <button id="start" class="btn" type="button">启动服务</button>
+          <button id="stop" class="btn ghost" type="button">停止</button>
+          <button id="restart" class="btn ghost" type="button">重启</button>
+        </div>
+        <div id="progress" class="progress" hidden>
+          <div class="bar"><i id="progress-bar"></i></div>
+          <p id="progress-text">—</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>接入若道 Agent</h2>
+          <span class="tag quiet">muse-spark / muse-image / muse-video</span>
+        </div>
+        <p class="muted">把本机反代登记为一个模型供应商。登记后可在「模型管理」里选择 muse 模型；不会强行切换你当前的文本模型。</p>
+        <div class="actions">
+          <button id="register" class="btn primary" type="button">接入 Agent</button>
+          <button id="open-admin" class="btn" type="button">打开管理台</button>
+        </div>
+        <p id="register-result" class="result" hidden></p>
+        <p class="hint">模型名：<code>muse-spark</code>（对话）· <code>muse-image</code>（生图）· <code>muse-video</code>（生视频）。账号、任务和媒体都留在本机，管理台里可导入 Cookie / 一键登录 / 查看任务。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>随若道启动</h2>
+        </div>
+        <label class="switch-row">
+          <input id="autostart" type="checkbox" />
+          <span>
+            <strong>启动若道 Agent 时自动启动 Muse 反代</strong>
+            <small>关闭后，只有在本页手动点「启动服务」才会运行；已接入的 muse 模型在服务停止时不可用。</small>
+          </span>
+        </label>
+        <p class="hint">依赖安装完成后才生效。端口被占用会自动换空闲端口；需要固定端口、监听地址、API Key 或 Chrome 路径时，设置环境变量 RUODAO_MUSE_PORT、RUODAO_MUSE_HOST、RUODAO_MUSE_API_KEY、RUODAO_MUSE_CHROMIUM 后重启服务。</p>
+      </article>
+
+      <article class="card log-card">
+        <div class="card-head">
+          <h2>运行日志</h2>
+          <button id="refresh-log" class="btn ghost" type="button">刷新日志</button>
+        </div>
+        <pre id="log" class="log">暂无日志</pre>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

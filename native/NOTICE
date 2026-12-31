@@ -1,0 +1,11 @@
+Muse session helper for the Ruodao plugin
+
+Portions from ldjx7/multi-agent-account-manager (叠号), v0.9.7
+https://github.com/ldjx7/multi-agent-account-manager
+Licensed under Apache-2.0. See LICENSE-APACHE.
+
+src/protocol_client.rs and src/protocol_muse.rs are upstream protocol modules.
+src/storage.rs contains the four serializable data types used by these modules,
+extracted from the upstream storage module. The surrounding single-request
+stdio adapter is local. It uses the plugin's account proxy and does not enable
+automatic approvals. No Tauri, database, desktop-control or sync server is run.

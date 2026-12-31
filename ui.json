@@ -1,0 +1,28 @@
+{
+  "route": "muse-proxy",
+  "label": "Muse 反代",
+  "description": "查看账号周用量、重置日期与视频统计，支持反代自动切换与四种群聊协作模式。把 muse.ai 的对话 / 生图 / 生视频额度封装成本机 OpenAI 兼容 API：一键装依赖、启动服务、接入若道 Agent，可设置随若道启动。",
+  "icon": "Waypoints",
+  "version": "1.14.0",
+  "author": "Ruodao",
+  "mode": "web",
+  "entry": "web/studio.html",
+  "permissions": [
+    "storage",
+    "process",
+    "network",
+    "clipboard"
+  ],
+  "window": {
+    "width": 1180,
+    "height": 860,
+    "title": "Muse 反代"
+  },
+  "capabilities": [
+    "commands",
+    "code.execute",
+    "storage",
+    "network",
+    "local-workspace"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "muse-proxy",
+  "displayName": "Muse 反代",
+  "version": "1.14.0",
+  "description": "查看账号周用量、重置日期与视频统计，支持反代自动切换与四种群聊协作模式。把 muse.ai 网页端的对话、生图、生视频额度封装成本机 OpenAI 兼容 API（muse-spark / muse-image / muse-video）；账号池、登录、任务与媒体全部留在本机，可随若道 Agent 启动。",
+  "author": {
+    "name": "Ruodao"
+  },
+  "category": "Productivity",
+  "tags": [
+    "Muse",
+    "反代",
+    "OpenAI 兼容",
+    "本地 API",
+    "生图",
+    "生视频",
+    "账号池",
+    "模型接入"
+  ],
+  "permissions": [
+    "storage",
+    "process",
+    "network",
+    "clipboard"
+  ],
+  "capabilities": [
+    "commands",
+    "code.execute",
+    "storage",
+    "network",
+    "local-workspace"
+  ],
+  "ui": "./ui.json",
+  "requires": {
+    "hostApis": [
+      "saveCustomModel",
+      "removeCustomModel",
+      "listCustomModels"
+    ]
+  }
+}
